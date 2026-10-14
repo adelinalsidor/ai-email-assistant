@@ -1,6 +1,6 @@
 # AI Email Assistant
 
-AI-powered triage for a shared team inbox. It reads new emails over IMAP, classifies each one with Claude (who should handle it, and how urgent it is), and tags the message directly in the inbox - no folders, nothing moved, nothing deleted.
+AI assistant that sorts a shared team inbox. It reads new emails over IMAP, classifies each one with Claude (who should handle it, and how urgent it is), and tags the message directly in the inbox - no folders, nothing moved, nothing deleted.
 
 Built as a portfolio project based on a real consulting scenario for a small logistics team, with the client's identity and data fully anonymized. See [Background](#background) below.
 
@@ -8,7 +8,7 @@ Built as a portfolio project based on a real consulting scenario for a small log
 
 A small logistics team shares one mailbox. Emails come in for quotes, loading orders, transport documents, delivery status, and complaints, addressed to no one in particular - someone has to read each one and figure out who should act on it and how fast.
 
-This script does that triage automatically, on a schedule:
+This script does that sorting automatically, on a schedule:
 
 1. Connects to the mailbox over IMAP.
 2. Fetches only the emails that arrived since the last run (see [Why UID tracking, not "unread"](#why-uid-tracking-not-unread)).
@@ -71,7 +71,7 @@ It falls apart once you look at what "watching" a shared inbox can actually see.
 
 Worse, this project exists *because* the team's existing habits were already losing urgent emails in routine traffic. An approach that learns its rules from a week of that same behavior risks re-encoding the exact problem it's meant to fix, instead of fixing it.
 
-The spreadsheet has none of these problems: a category, a priority, and an owner are facts the team already knows, stated directly instead of guessed at from a noisy proxy. It's also the cheaper option - reading a static file once per run, versus classifying a week of live traffic before the tool has triaged a single real email.
+The spreadsheet has none of these problems: a category, a priority, and an owner are facts the team already knows, stated directly instead of guessed at from a noisy proxy. It's also the cheaper option - reading a static file once per run, versus classifying a week of live traffic before the tool has sorted a single real email.
 
 The one part of the "watch and learn" idea worth keeping: using a short observation period to **pre-fill a draft** spreadsheet - suggested categories and owners for the manager to review and correct in fifteen minutes - rather than starting from a blank file. That keeps the spreadsheet as the actual source of truth, while cutting the effort of writing it from scratch.
 
@@ -100,7 +100,7 @@ npm run seed   # optional: pushes test-data/sample-emails.json into the mailbox,
 npm start      # fetches new mail, classifies it, tags it, logs it
 ```
 
-Run `npm start` on a schedule (Task Scheduler, cron, a serverless cron trigger) for continuous triage.
+Run `npm start` on a schedule (Task Scheduler, cron, a serverless cron trigger) for continuous sorting.
 
 ## Project structure
 
@@ -121,7 +121,7 @@ src/
 
 - **Custom IMAP keywords aren't guaranteed by every provider.** This was tested against Yahoo Mail, which accepts them; a provider that only supports the standard flags (`\Seen`, `\Answered`, ...) would need a fallback (e.g. a `[Assigned-A][Urgent]` subject prefix, or a real per-category subfolder) instead of custom tags.
 - **Classification cost scales with volume.** Each email is one Claude API call. For a very high-volume shared inbox, batching or a cheaper pre-filter pass would be worth adding.
-- This is a triage layer, not a reply generator - it decides who should look at an email and how fast, it doesn't draft or send anything.
+- This is a sorting layer, not a reply generator - it decides who should look at an email and how fast, it doesn't draft or send anything.
 
 ## Background
 

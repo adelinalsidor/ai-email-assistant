@@ -73,7 +73,7 @@ Worse, this project exists *because* the team's existing habits were already los
 
 The spreadsheet has none of these problems: a category, a priority, and an owner are facts the team already knows, stated directly instead of guessed at from a noisy proxy. It's also the cheaper option - reading a static file once per run, versus classifying a week of live traffic before the tool has sorted a single real email.
 
-The one part of the "watch and learn" idea worth keeping: using a short observation period to **pre-fill a draft** spreadsheet - suggested categories and owners for the manager to review and correct in fifteen minutes - rather than starting from a blank file. That keeps the spreadsheet as the actual source of truth, while cutting the effort of writing it from scratch.
+**Considered and set aside: letting the AI pre-fill a draft.** A middle ground was also considered: use a short observation period only to **pre-fill a draft** spreadsheet - suggested categories and owners - for the manager to review and correct, instead of starting from a blank file. It is less effort upfront, and the spreadsheet would still be the source of truth. I chose not to go this way. A draft turns the job from *deciding* the rules into *approving* them, and rules that are already written are easy to accept as they are - including the ones learned from the same habits that were letting urgent emails slip. Writing each rule from scratch makes the team think through every type of email: who really owns it, and how urgent it really is. That costs more effort at the start, but the rules end up being decisions the team actually made, not guesses it signed off on.
 
 ## Setup
 
